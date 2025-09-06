@@ -1,0 +1,20 @@
+name: check-merged-pull-request
+
+on:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  revert:
+    runs-on: self-hosted
+    if: github.event.pull_request.merged == true
+    steps:
+    - id: check
+      name: Check merged pull request
+      uses: moevm/pull-requests-checker@main
+      with:
+        github-token: ${{ github.token }}
+        number-of-pr: ${{ github.event.number }}
+        repository-name: ${{ github.event.repository.full_name }}
+        author: ${{ github.event.sender.login }}
